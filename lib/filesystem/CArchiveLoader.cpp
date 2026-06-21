@@ -245,7 +245,11 @@ void CArchiveLoader::extractToFolder(const std::string & outputSubFolder, const 
 std::string CArchiveLoader::getFullFileURI(const ResourcePath& resourceName) const
 {
 	auto relativePath = TextOperations::Utf8TofilesystemPath(resourceName.getName());
+#ifdef VCMI_SWITCH
+	auto path = archive / relativePath; // canonical() fails on libnx device paths
+#else
 	auto path = boost::filesystem::canonical(archive) / relativePath;
+#endif
 	return TextOperations::filesystemPathToUtf8(path);
 }
 
